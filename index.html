@@ -280,6 +280,44 @@
       }
       .history li b { color: var(--ink); }
 
+      /* ---------- QR share (start page) ---------- */
+      .qr-share {
+        margin-top: 28px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 22px;
+        align-items: center;
+      }
+      .qr-code {
+        flex: 0 0 auto;
+        display: block;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 12px;
+        line-height: 0;
+      }
+      .qr-code img { width: 184px; height: 184px; display: block; }
+      .qr-text h3 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.3rem;
+        line-height: 1.2;
+        margin: 0 0 6px;
+      }
+      .qr-text p { margin: 0 0 10px; color: var(--muted); line-height: 1.55; }
+      .qr-link {
+        font-weight: 800;
+        color: var(--burgundy);
+        text-decoration: none;
+        word-break: break-all;
+      }
+      .qr-link:hover { text-decoration: underline; }
+      .qr-code:focus-visible, .qr-link:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+
       /* ---------- Quiz ---------- */
       .quiz-meta {
         display: flex; flex-wrap: wrap; gap: 6px 16px;
@@ -455,6 +493,8 @@
         .stat { padding: 13px 4px 11px; }
         .review-a { margin-left: 0; }
         .option { padding: 14px 15px; font-size: 1.03rem; }
+        .qr-share { flex-direction: column; text-align: center; gap: 16px; }
+        .qr-code img { width: 208px; height: 208px; }
       }
     </style>
   </head>
@@ -543,6 +583,9 @@
           savedLine: "Poängen är sparad på den här enheten.",
           historyHeading: "Senaste omgångarna",
           historyScore: function (s) { return s + " / 20 poäng"; },
+          qrHeading: "Dela quizet med QR-kod",
+          qrText: "Skanna koden med mobilkameran för att öppna quizet – perfekt att visa upp för familj, vänner eller församlingen.",
+          qrAlt: "QR-kod som leder till lungdambawl-quiz.github.io",
           questionOf: function (n) { return "Fråga " + n + " av 20"; },
           lockedNote: function (n) { return n + " besvarade · svaren låses direkt"; },
           progressLabel: function (n) { return n + " av 20 frågor besvarade"; },
@@ -603,6 +646,9 @@
           savedLine: "Point hih device sungah kikem khin hi.",
           historyHeading: "A nukhia kizomnate",
           historyScore: function (s) { return "20 sung pan " + s + " point"; },
+          qrHeading: "QR code tawh quiz hawm in",
+          qrText: "Na phone camera tawh QR code scan inla quiz hong in – inkuan, lawmte leh pawlpi mite kiangah lak nadingin hoih hi.",
+          qrAlt: "lungdambawl-quiz.github.io a pai QR code",
           questionOf: function (n) { return "Dotna " + n + " / 20"; },
           lockedNote: function (n) { return n + " kidawng khin · dawnnate khak pah hi"; },
           progressLabel: function (n) { return "Dotna 20 sung pan " + n + " kidawng khin hi"; },
@@ -1041,6 +1087,32 @@
                 ]));
               }
             }
+            children.push(h("section", { class: "qr-share", "aria-label": t.qrHeading }, [
+              h("a", {
+                class: "qr-code",
+                href: "https://lungdambawl-quiz.github.io/",
+                target: "_blank",
+                rel: "noopener noreferrer",
+                "aria-label": t.qrAlt
+              }, [
+                h("img", {
+                  src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA3gAAAN4AQMAAACroNgNAAAABlBMVEUPLSD////N7GmDAAAC4UlEQVR42u3dsW7rMAwFUKL//8/tUKAwJF5agYOgw/FQvOcoOoOWC4WU6vuzT/F4PB6Px+PxeDwej8fj8Xg8Ho/H4/F4PB6Px+PxeDwej8fj8d7nVfdcP1r+nYa1M/w+X/XZh8fj8Xg8Ho/3v7w1f67x9JIz2zftf4c5rR+Px+PxeDye/NmmzT1PXl/OaTPNIH/yeDwej8fjyZ+H6fE6ePnuPl7+5PF4PB6Px+M9yZ/zyCWmyp88Ho/H4/F4vJfyZ/umQvPR/lL9J4/H4/F4PB7vPH+2A176OxPWj8fj8Xg8Hk/+PD2qKW+Bns9j/Xg8Ho/H4/Hkz72qc/k7VHi2IXb/lvzJ4/F4PB6Px0v5M0XQ2zrP64Qpglo/Ho/H4/F4PPkzlYAOtZ1te9EeQXfC+vF4PB6Px+PJn+n398pHgKaLOOfmd/mTx+PxeDweT/6cE2Plzczrm33CCgeHWj8ej8fj8Xg8+XPY0kznMrU7onv+VP/J4/F4PB6Px5vzZyrmTP1H1bUs2f/k8Xg8Ho/H4x3mzzlhVne95j7VPon8yePxeDwej8dL+TOdMF9d8Wep/+TxeDwej8fjPcuf7UeVO+WHw5fUf/J4PB6Px+PxhvxZodozvay7ms99BuvH4/F4PB6PJ3+mtqMKd27Og9MGqfzJ4/F4PB6Px6uDX9XTBukywxxr5U8ej8fj8Xg83hwU59g5t7pXvhTJ+vF4PB6Px+PJn23z0TJgj53paKaha17+5PF4PB6Px5M/5+vaK5y5VOM9R+0A+ZPH4/F4PB6PV6H+8++j6lrah1b3fVr5k8fj8Xg8Ho/3av5sf1hv90vVf/J4PB6Px+PxnufP68jK3UapL17+5PF4PB6Px+MN+fP2RPrKt8DPxzfJnzwej8fj8Xjy50n/+/CtChuk7j/i8Xg8Ho/H493mzw88PB6Px+PxeDwej8fj8Xg8Ho/H4/F4PB6Px+PxeDwej8fj8Xi8Z88Pat6QnHQ4ZI4AAAAASUVORK5CYII=",
+                  alt: t.qrAlt,
+                  width: 888,
+                  height: 888
+                })
+              ]),
+              h("div", { class: "qr-text" }, [
+                h("h3", t.qrHeading),
+                h("p", t.qrText),
+                h("a", {
+                  class: "qr-link",
+                  href: "https://lungdambawl-quiz.github.io/",
+                  target: "_blank",
+                  rel: "noopener noreferrer"
+                }, "lungdambawl-quiz.github.io")
+              ])
+            ]));
             return h("main", { key: "start", class: "card" }, children);
           }
 
